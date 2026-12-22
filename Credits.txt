@@ -1,8 +1,5 @@
-﻿The mod is GPL-3.0-or-later (see `LICENSE`). The complete source is in `source\`; build it with `cargo build --release` in that folder.
+Content Filter (formerly NPC Clothing Filter) is GPL-3.0-or-later (see LICENSE). The complete source is in Developer\source.
 
-- The hook mechanism is ported from Darner (`callhook`, by TrustNo1 and Darner's contributors).
-- Everything else is this mod's own code, carried over from The Vicky Mod.
-
-Modified 14 December 2026. NPC Clothing adds clothing selection, garment
-substitution, category controls and a manual scene cover. The DLL uses
-the original loader filename. GPL-3.0-or-later.
+- Based on the Protagonist Swap mod.
+- The hook mechanism is ported from Darner (callhook, by TrustNo1 and Darner's contributors).
+- Everything else is this mod's own code.

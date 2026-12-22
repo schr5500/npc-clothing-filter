@@ -1,9 +1,33 @@
-﻿Windows x64 with Rust MSVC. In Developer\protagonist-swap-mod-main\source run
-cargo test --locked --release -- --test-threads=1
-cargo build --locked --release
-Copy target\release\protagonist_swap.dll as protagonist-swap.dll.
-Use the default features. The optional field-study feature is diagnostic.
-The ignored selector_sites test also needs the original local game image.
-Generated tables are embedded. Optional offline audits need the local game
-archives, indexes, catalogue and recorded sessions. Only numeric regression
-fixtures are included. No game models or recordings are required to build.
+﻿Windows x64 with Rust (MSVC toolchain). In Developer\source run:
+
+    cargo test --locked --release
+    cargo build --locked --release
+
+The public build keeps one small log (content-filter.log, at most 256 KB a session and 1 MB
+on disk). For testing, build with --features full-log: the log can grow to 4 MB and the DLL also
+writes clothing-events.log and media-events.log.
+
+Copy target\release\content_filter.dll as content-filter.dll into a runner's mods folder.
+
+All tables are embedded in the DLL (src\*.bin, src\words.rs). Nothing from the game is needed
+to build. Developer\tools holds the scripts that made the tables from a local copy of the game;
+they need the game's archives and edit their paths at the top of each script:
+
+    catalog\    garment tables from the garment catalogue (gen173.py, then build_proxies.py and
+                build_proxies2.py for garments with no 3D model; link_suits.py, measure_suits.py and
+                build_suits.py for whole-body clothes and child sizes; models\ finds the model of
+                garments with no direct link, by the words of its name: find, fpz, words, sig2,
+                final, meas2, fin2, meas3, night, build; context\ sorts every
+                garment by setting and kind: read_tags, build_contexts, and build_seeds for the
+                outfits loaded ahead, donors for the wardrobe each
+                garment can be loaded from, measure_contexts to check; then sheer\ for net fabric and
+                slits, ways\ for how a garment is worn: see ways\README.md, hem\ for the strip
+                of skin between top and waistband, and ready\ for the ready-made substitutes)
+    text\       word list for speech and subtitles (keywords.tsv -> gen_words.py -> words.rs)
+    audio\      speech transcripts, word alignment and the mute table (mutetable\)
+    videos\     frame-exact video spans (vdense -> vspans -> vfix -> build_videos2); sfix.py for cutscenes;
+                words\ finds words written in videos and follows them (dec, hit, plan, dec2, track);
+                words\follow\ checks and corrects the tracks
+    pictures\   pictures in the world (build_pictures4.py); words\ reads the words written in them;
+                review\ sorts pictures for looking at by eye, rows\ writes the finds into the table
+    loading\    loading screens (build_loading.py)

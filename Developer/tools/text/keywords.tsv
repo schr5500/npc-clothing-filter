@@ -1,0 +1,59 @@
+# category	tier	regex (Python, case-insensitive, applied to text with ~tags~ removed)
+# profanity/strong -> profanity=1 ; profanity/slur -> profanity=1 ; profanity/mild -> listed in profanity_mild only
+profanity	strong	\b\w*f+u+c+k+\w*
+profanity	strong	\bf[\*\-]+k\w*
+profanity	strong	\bfck\w*|\bfuk\w*|\bfukk\w*
+profanity	strong	\bmotherf\w*|\bmuthaf\w*|\bmofo\b
+profanity	strong	\b(bull|dip|horse|chicken|holy|ape|bat|dog)?sh[i1]t\w*|\bsh\*t\w*|\bshite?\b|\bshitt\w*
+profanity	strong	\bbitch\w*|\bbiatch\w*|\bbeeyotch\b|\bsumbitch\w*|\bsonbitch\w*
+profanity	strong	\b(dumb|jack|smart|bad|kick|kiss|fat|lame|punk|bitch|broke|stank|cheap|hard|wise|lazy|crazy|silly|grab|tight|big|sorry|pussy|bad|dead)[- ]?ass(es)?\b
+profanity	strong	\bass(hole|holes|hat|clown|wipe|face|head|es|-?kisser)?\b|\barse\w*
+profanity	strong	\bdick(head|heads|wad|wads|weed|s|ish|ing|less|hole|holes|bag|bags|ass)?\b|\bdickface\b
+profanity	strong	\bcunt\w*|\btwat\w*|\bprick(s)?\b|\bbastard\w*|\bwank\w*|\bbollock\w*|\bjerk-?off\w*|\bcocksucker\w*|\bcock-?sucking\b|\bbellend\w*|\btossers?\b
+profanity	strong	\bpuss(y|ies)\b|\bslut\w*|\bwhore\w*|\bskank\w*|\bhoe(s)?\b|\bthot(s)?\b
+profanity	strong	\bgoddam\w*|\bgod-?damn\w*|\bgawddamn\w*
+profanity	slur	\bnigg\w*|\bnigga\w*|\bfag(s|got|gots|gy)?\b|\bretard\w*|\bspic(s)?\b|\bchink\w*|\bkike\w*|\bwetback\w*|\btrann(y|ies)\b|\bdyke(s)?\b|\bbeaner(s)?\b|\bcracker(s)?\b|\bgook(s)?\b|\bcoon(s)?\b|\bno homo\b
+profanity	mild	\bdamn\w*|\bdammit\b|\bdang\b|\bhell\b|\bhells\b|\b(bull)?crap\w*|\bpiss\w*|\bbloody hell\b|\bbugger\w*|\bscrew(ed|ing|s)? (you|off|him|her|them|it|this|that)\b|\bjesus christ\b|\bfreakin\w*|\bfrigg\w*|\bbutt\w*|\bfrickin\w*|\bdouche\w*|\bjunkies?\b|\bcrack-?heads?\b|\bmeth-?heads?\b|\btweakers?\b|\bscumbags?\b|\bdirtbags?\b|\blowlifes?\b|\bstupid\w*|\bdumb\b|\bdumber\b|\bdumbest\b|\bidiots?\b|\bidiotic\b|\blosers?\b|\bmorons?\b|\bmoronic\b
+sexual	strong	\bsex\b|\bsexy\b|\bsexual\w*|\bsexting\b|\bsext\w*\b|\bhorny\b|\borgasm\w*|\bblow ?jobs?\b|\bhand ?jobs?\b|\bjerk(ing)? (off|it)\b|\bmasturbat\w*|\bporn\w*|\bnudes?\b|\bnaked\b|\bnudity\b|\bstripp?ers?\b|\bstrip ?club\w*|\blap ?dance\w*|\bhookers?\b|\bprostitut\w*|\bcondoms?\b|\bdildos?\b|\bvibrator\w*|\banal\b|\bthreesome\w*|\borgy\b|\borgies\b|\bkinky\b|\bfetish\w*|\bbdsm\b|\bboners?\b|\berections?\b|\bpenis\w*|\bvagina\w*|\bclit\w*|\bnipples?\b|\btits?\b|\btitties\b|\btitty\b|\bboobs?\b|\bboobies\b|\bcum(ming|s)?\b|\bjizz\w*|\bsperm\b|\bsemen\b|\bcock(s)?\b|\bcocks?\b|\bballsack\b|\bnutsack\b|\btesticle\w*|\bpussy\b|\bpussies\b|\bget(ting)? laid\b|\bmake love\b|\bmaking love\b|\bbang(ing|ed)? (her|him|me|them)\b|\bbang(ing|ed)? (my|your|his) (mom|mother|sister|wife|girl|girlfriend|daughter)\b|\bsuck (my|his|your) (dick|cock|balls|toes)\b|\beat (that|your|my|her) (ass|pussy)\b|\bdeepthroat\w*|\bmilf\w*|\bslut\w*|\bwhore\w*|\bthong\w*|\bpant(ies|y)\b|\blingerie\b|\bbooty ?call\b|\bonlyfans\b|\bforeplay\b|\bspank\w*|\bbulge\b|\bboning\b|\bhumping\b|\bhump(ed)?\b|\bdick(s)?\b
+sexual	emoji	BLIP_EMOJI_EGGPLANT|BLIP_EMOJI_PEACH|BLIP_EMOJI_DROOL|BLIP_EMOJI_TONGUE|BLIP_EMOJI_SWEAT_DROPS
+# added by the audit of 2026-12-21
+profanity	strong	\bho\b|\bhos\b|\bthotty\b|\bpuss\b|\bpussied\b|\bpuss[iy]fi\w*|\bpuss[iy]ing\b
+profanity	strong	\b(dumb|dick|pig|cow|hella)shits?\b|\bson(of|ov)abitch\b|\bsunovabitch\b|\bjack-?off\b|\bjerk off\b|\bchodes?\b
+profanity	strong	\bgo[dt]-?dam+(n|it)\w*|\bgoddaa+mn\w*|\bgahdamn\b|\bs+h+i{2,}t+\b|\bb+i{2,}t+c+h+\b
+profanity	strong	\bwtf+\b|\bstfu\b|\bgtfoh?\b|\bomfg\b|\bffs\b|\b[id]dgaf\b|\bdgaf\b|\bmfs?\b|\bmfers?\b|\bdick-?(suck|rid)\w*|\bcocks?\b|\bcock-?suck\w*
+profanity	strong	\bcoño\b|\bmierdas?\b|\bput[ao]s?\b|\b(hij[oaue]e?|j|h|hua|tripleh?iju?e)ue?putas?\b|\bhijueputas?\b|\bhijeputa\b|\bhijaputa\b|\bhuaputa\b
+profanity	strong	\b(come|re|de|ni|pala|mani|mana|socome|care|para)?pingas?\b|\bempingao\b|\bsingaos?\b|\bdespingar\b|\bverg(as?|azos?|aci[oó]n)\b|\bcar[ae]verga\b
+profanity	strong	\bpendej[oa]s?\b|\bpendejadas?\b|\bcarajos?\b|\bcojones?\b|\bjod(er|erme|as?|an|es?|ido)\b|\bcul(o|os|ero|eros|era|eras)\b|\bcabr[oó]n(es|a|as)?\b
+profanity	strong	\bching(a|as|ar|ate|ue|ada|ado|ados|adas|ando|ale|ao|aos)\b|\bgonorreas?\b|\bconorrea\b|\bgonorrhea\b|\bmalpar(ido|idos|ida|idas|ío|io)\b|\bpu[nñ]eta\b
+profanity	strong	\bmam[aá] ?(h|g)[uü]evos?\b|\bmamar huevo\b|\bmama ?bicho\b|\bhuele ?a? ?bichos?\b|\bgilipollas\b|\bcomemierdas?\b|\bperras?\b|\bzorras?\b|\bhuev[oó]n\b
+profanity	strong	\bme cago\b|\bcagaste\b|\bcagada\b|\bcerot[eao]s?\b|\bcar[aei]chimbas?\b|\bcazzo\b|\bstronzo\b|\bminchia\b|\bmerd[ae]\b|\bputain\b|\bscheisse\b|\bpelotud[oa]\b
+profanity	slur	\bmaric(a|as|o|os|[oó]n|ones)\b
+profanity	mild	\bchrist\b|\beff(ing|in|ed)?\b|\bfrick(-ing)?\b|\bfricker\b|\ba-hole\b|\bscum\b|\bimbeciles?\b|\bimbecilic\b|\bgod-?dang(it)?\b|\bdagnabbit\b|\bdangit\b|\bdayum+\b|\bdaa+m+n+\b|\bhelluva\b|\bhellhole\b
+profanity	mild	\bidiotas?\b|\best[uú]pid[ao]s?\b|\bimb[eé]cil\b|\bpinches?\b|\bhostia\b|\bscrew (your|em|these|all)\b
+sexual	strong	\bhard-ons?\b|\bsex(ier|iest|ed|i)\b|\bhorn(iness|ier|iest)\b|\bcoochies?\b|\bcooch\b|\banus\b|\bschlongs?\b|\bscrotums?\b|\bejaculat\w*|\bnutted\b|\bbust a nut\b|\bvag\b|\bvulva\b|\blabias?\b|\bareolas?\b
+sexual	strong	\bjerk(ed|in) (off|it)\b|\bjerk yourself off\b|\bjack(ed|ing|in)? off\b|\bbukkake\b|\bgangbang\b|\bdoggy ?style\b|\brimjob\b|\bpegging\b|\bfisting\b|\bfellatio\b|\bcunnilingus\b|\bcumshots?\b|\bcummed\b|\berotic\w*|\bg-spot\b
+sexual	strong	\b(suck|sucks|sucked|sucking|suckin) (a|some|that|this|more|yo|ya|his|her|my|your|these|on this|on my) (dick|dicks|cock|cocks|nuts|balls)\b|\b(lick|eat|suck) (my|his|your|her) (balls|nuts|taint|clit|asshole)\b|\b(give|giving|get|getting) (me )?head\b
+sexual	strong	\bchochas?\b|\btetas?\b|\bwhoring\b|\bblow me\b
+# joined words (names, tags and handles written as one word), each reviewed in its lines 2026-12-23; surnames, artist and product names are left out
+profanity	strong	\b455-suckmydick\b|\babitch\b|\bappledick\b|\bassbag\b|\bassbandit22\b|\basscheeks\b|\bassclowns\b|\basscrack\b|\basshats\b|\basshol-itis\b|\bassless\b|\bassman\b
+profanity	strong	\bassmen\b|\basspound\b|\bassworkouts\b|\bawshit\b|\bbadassery\b|\bbadbitch\b|\bbigdickenergy\b|\bbigdickhunting\b|\bbikerbitch33\b|\bblowshitup\b|\bboringbitchesneverlast\b|\bbrickdick\b
+profanity	strong	\bbuisnessbitch\b|\bbullhshit\b|\bcabrone\b|\bcareculo\b|\bchodehog\b|\bchoppeddickliver\b|\bcockblocker\b|\bcockface\b|\bcockslap\b|\bcockslappin\b|\bcocktease\b|\bcoolshit\b
+profanity	strong	\bdickbreath\b|\bdickcheese\b|\bdickdweeb\b|\bdickeater\b|\bdicked\b|\bdickfaces\b|\bdickin\b|\bdickjuice\b|\bdickkkk\b|\bdicklesswonder3\b|\bdicklick\b|\bdicknotized\b
+profanity	strong	\bdickonfoot\b|\bdickoutattheclubchallengefail\b|\bdickpants\b|\bdickpocket\b|\bdickpunch\b|\bdickshowdown\b|\bdicksneeze\b|\bdickstain\b|\bdicktugofwar\b|\bdickwipe\b|\bdrunkass\b|\bdumbassery\b
+profanity	strong	\beastshitdoubters\b|\beatshitdoubters\b|\becopussys\b|\benpussification\b|\bentrepreneurshit\b|\bfracturedmyassbones\b|\bfyneshit\b|\bgangstashit\b|\bgrownass\b|\bgulpdickjohnny\b|\bharddicks\b|\bhatinasshector\b
+profanity	strong	\bheadass\b|\bhellobitch\b|\bhoesbeforebros\b|\bhumpdicks\b|\bieatculo\b|\bimmadumbshitlol\b|\bjacktheass\b|\bjerkass\b|\bjoderte\b|\bkarmaisabitch\b|\bkillassss\b|\blickmydick\b
+profanity	strong	\blimp-dicked\b|\blimpdick\b|\blivefastbitch\b|\bmicrodick\b|\bmiguelcabron\b|\bmo'fucker\b|\bmo'fuckers\b|\bmofos\b|\bmuhfckin\b|\bneinalcoholneinbullshitzen\b|\boinkoinkbitch\b|\bomfgggg\b
+profanity	strong	\borganichoes\b|\bowendemhoes\b|\bpapilongdick\b|\bpartywithbitches\b|\bpartywiththebaddestbitches\b|\bpartywiththebitch\b|\bpineappleuptheasschallenge\b|\bpingaaa\b|\bpingaaaaa\b|\bpttshit\b|\bpussay\b|\bpussayyyyyyyy\b
+profanity	strong	\bpussed\b|\bpusslicker\b|\bpusssiessss\b|\bpussybells\b|\bpussyfart\b|\bpussygeek\b|\bpussyhood\b|\bpussyispower\b|\bpussytown\b|\bpussywhipped\b|\bputassss\b|\bradassbentley\b
+profanity	strong	\brasshole\b|\brealshit\b|\bredneckasswaxing\b|\brichbitchjazz\b|\briversbitch\b|\bscaredshit\b|\bscareyourmomwhileshestakingashitchallenge\b|\bsincerlyabitch\b|\bstatueslut\b|\bstickupass\b|\bstreetarthottie\b|\bstrongshit\b
+profanity	strong	\bsuperdick5\b|\bswampassed\b|\bthepetdick\b|\btiny-dicked\b|\btopbitch\b|\btriplehijueputa\b|\burmomsabitch\b|\burwifesmybitch\b|\bvcaintshit\b|\bvcbitchhhhh\b|\bvccarslut69\b|\bweakass\b
+sexual	strong	\bawardwinningsexalbum\b|\bbbytitsaa\b|\bcarporn\b|\bfreehornyhank\b|\bfreshnudesdaily\b|\boldissexy\b|\brochellesohorny\b|\bsafesexbecks\b|\bseamoretittums\b|\bseniorsexting\b|\bsexc\b|\bsexiness\b
+sexual	strong	\bsexkittens\b|\bsexplosion\b|\bsexxxxxy\b|\bsexxxxy\b|\bsexxxxyyyyyyyyyy\b|\bsexxxyyy\b|\bsexxy\b|\bsexxyyy\b|\bsexxyyyyyyyyy\b|\bsexy4ever\b|\bsexyalldayeveryday\b|\bsexycrime\b
+sexual	strong	\bsexylady\b|\bsexymask\b|\bsexymf\b|\bsexyyyyy\b|\bsexyyyyyyy\b|\bthesearenotsextoys\b|\btitsnfits\b|\btittays\b|\btittayslap\b|\btittes4liquid\b|\btitties4liquid\b|\btittiesforliquid\b
+sexual	strong	\btittygobblin\b|\btittymeat\b|\bwhitetitties\b|\bwilburluvsboobs\b
+# allow-list (words that must NOT match even if a regex hits a substring) -- applied as exact token exclusions
+allow	-	class|classes|assassin|assassins|assess|assets|asset|assist|assistant|pass|passes|bass|mass|grass|glass|brass|lass|cassette|ambassador|embassy|assume|assure|massive|compass|harass|cockpit|cocktail|cocktails|peacock|cocky|cockroach|shuttlecock|scunthorpe|hello|shell|shells|michelle|hellcat|title|titan|titanic|titties_never|cucumber|document|circumstance|analysis|analyst|analog|sussex|sextant|shiitake|dickens|dickinson|hoedown|therapist|butterfly|buttercup|butter|button|buttons|butte|scrap|scrapped|cockatoo|pussycat|pussywillow
+# other forms of the Spanish words above, from the Spanish recheck of 2026-12-23
+profanity	strong	\bjod(iendo|en|idos|iste)\b|\bchingaderas?\b|\bcoñazo\b|\b(cre|e|es|gome|gom|manda|mino|ne|nip|pestea|que|ra|ta|ve)pinga\b|\bempinga(do|ste)\b
+profanity	strong	\bresing(a|ada|ues|es|á|ueta)\b|\bsinga\b|\bcag(ando|ado|as|ó|ándome)\b|\bculicagaos\b|\bvergona?\b|\bvergue\b|\bpendejú\b|\bcabroncita\b
+profanity	strong	\bgonor(ea|eas|re|ree|reias|reras)\b|\bputicas?\b

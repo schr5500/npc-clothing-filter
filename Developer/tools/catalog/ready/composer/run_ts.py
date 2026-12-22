@@ -1,0 +1,1 @@
+import sys,cProfile,pstats; sys.path.insert(0,"C:/NPC-Work/tags/fix"); sys.argv=["x","1"]; cProfile.run(compile(open("t_s.py",encoding="utf-8").read(),"t_s","exec"),"prof.out"); pstats.Stats("prof.out").sort_stats("cumtime").print_stats(22)

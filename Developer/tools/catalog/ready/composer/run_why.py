@@ -1,0 +1,1 @@
+import sys; sys.path.insert(0,"C:/NPC-Work/tags/fix"); exec(open("whymod.py").read())

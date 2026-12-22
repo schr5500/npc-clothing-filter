@@ -1,0 +1,17 @@
+# way of wearing (hash)  what it does to the garment, in the words build_ways.py reads   # seen in the game (Stress/states)
+f656c40f h_untucked_short_shirt     # collar open to the chest
+8e14aac1 h_untucked_mid_shirt       # open to mid chest
+3f6fcb3c h_untucked_rolled_shirt
+788c69c1 h_long_jacket              # buttoned or zipped half way
+cb0c56d7 h_tucked_long_shirt        # open collar under a jacket
+dbae842c h_tucked_long_shirt
+c728f7f3 h_untucked_rolled_shirt    # one side tucked
+680c17ad h_tied_rolled_shirt        # knotted above the belly
+4d27f6a9 h_untucked_mid_shirt
+52f94bef tied_all                   # a shirt tied round the waist
+e4c4982d open_gilet
+12340f82 closed_gilet
+6ae9cabb belly_tanktop              # cut short above the belly
+fef0b1ef h_untucked_rolled_shirt    # collar open to the chest
+8b3f6913 tied_waist                # boiler suit taken off to the waist
+28884e99 o_untucked_short_shirt   # men's short-sleeved shirt open under a holster, photo s040

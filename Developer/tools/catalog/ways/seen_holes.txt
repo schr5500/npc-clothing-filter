@@ -1,0 +1,15 @@
+# what the measured model misses because it is in the fabric, not in the shape: garment (start of the model name, or one garment's hash), what shows.   # photo
+dressmini_fr1_011 sheer             # fishnet dress, s037, p143
+basetopstights_fr1 sheer            # fishnet and stocking tops: all use the pierced material c78a3e26; p137, p142
+bodicebustier_fr1_002 sheer         # lace, pierced material (not seen)
+shirtblouse_fr1_003 cleavage        # lace across the upper chest, p066
+54207058 thighs+knees               # pantsjeans_fr1_000 disheveled long, very large holes, p119, p126 (the 32 slim ones are whole)
+e65f14d3 thighs+knees               # the same, mid length
+pantsjeans_fr1_019 thighs+knees     # rips on thighs and knees, p020, p117
+pantsjeans_fr1_020 thighs           # rips on the thighs, p059, p139
+pantsjeans_fr1_034 knees            # p048
+pantsjeans_mr1_002_slim knees       # p016, p096, p117
+pantsjeans_mr1_003 thighs+knees     # p008
+pantsjeans_mr1_024 knees            # p068
+pantsjeans_mr1_017 knees            # p055
+coatturnout_fr1_000 cover-stomach    # closed in the game (p041), the measured model has a gap; the men's coat has none
