@@ -8,7 +8,7 @@ One DLL, no game files changed, no internet needed.
 
 - Repository: https://github.com/schr5500/npc-clothing-filter
 - Download: https://github.com/schr5500/npc-clothing-filter/releases/latest
-- Also listed on Portwatch: https://portwatch-vi.xyz/mods/
+- Also listed on Portwatch: https://portwatch-vi.xyz/mods/#npc-clothing-1-3-0
 
 ## Features
 
