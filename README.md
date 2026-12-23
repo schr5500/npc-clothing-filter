@@ -67,7 +67,7 @@ To uninstall, delete `content-filter.dll`.
 ## Compatibility
 
 - Windows 64-bit, game version 1.0.2.1
-- Runners that load DLL mods from a `mods` folder. Tested with VODKA and LARP More Better.
+- Works on all runners that load DLL mods from a `mods` folder. Tested on LARP More Better (LMB) and VODKA.
 
 ## Known limitations
 
