@@ -169,7 +169,7 @@ const MEDIA: [(&str, usize, usize, &str); 11] = [
         "Sexual hints",
         settings::MEDIA_SEX_HINTS,
         2,
-        "Pictures that hint at sex without showing it: a suggestive slogan, pose, caption or meme, strip-club ads, foot-fetish photos, innuendo emoji. Hidden as plain grey, like any other picture.",
+        "Pictures and videos that hint at sex without showing it: a suggestive slogan, pose, caption or meme, strip-club ads, foot-fetish photos, innuendo emoji. Pictures turn plain grey, videos are blurred for that moment.",
     ),
     (
         "Loading screens",
@@ -1424,8 +1424,9 @@ fn the_cover_goes_right_above_the_game() {
         put(cover, HWND_TOPMOST, 0);
     };
     assert!(settle(&first, &|| over(game) == cover && !topmost(cover)), "the game first of the others; {}", order());
-    // A game that is always on top itself.
-    assert!(settle(&|| { put(game, HWND_TOPMOST, 0); }, &|| over(game) == cover && topmost(cover)), "a game always on top; {}", order());
+    // A game that is always on top itself. Windows does not always let a program in the background
+    // be that: then the two are still together, the cover first.
+    assert!(settle(&|| { put(game, HWND_TOPMOST, 0); }, &|| over(game) == cover && topmost(cover) == topmost(game)), "a game always on top; {}", order());
     for w in [cover, other, game] {
         unsafe { DestroyWindow(w) };
     }

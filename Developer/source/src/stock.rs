@@ -862,7 +862,11 @@ pub(super) mod crowd {
 #[cfg(test)]
 pub(crate) fn alone() -> std::sync::MutexGuard<'static, ()> {
     static ONE: std::sync::Mutex<()> = std::sync::Mutex::new(());
-    ONE.lock().unwrap_or_else(|e| e.into_inner())
+    let one = ONE.lock().unwrap_or_else(|e| e.into_inner());
+    // What the tests before this one gave is forgotten: it would steer the choices.
+    super::ladder::reset();
+    crowd::reset();
+    one
 }
 
 #[cfg(test)]

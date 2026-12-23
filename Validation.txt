@@ -1,5 +1,5 @@
-Content Filter 2.0.0   |   Game 1.0.2.1
-cargo test --release: 141 passed, 0 failed (9 ignored ones need a local copy of the game or measure time).
+Content Filter 2.0.1   |   Game 1.0.2.1
+cargo test --release: 143 passed, 0 failed (9 ignored ones need a local copy of the game or measure time).
 Garment catalogue: all 17,738 garments of the game. 17,406 measured from their 3D models. 328 are
 estimated, mostly because several models share one name (always as revealing as the most revealing one); 4
 unisex costume pieces stay unclassified and are blocked. How a garment is worn (open, tied, rolled up, off the
@@ -16,20 +16,24 @@ them, and no garment is in more than 2.1% of what is given. In simulated crowds 
 1,332 people given clothes got a garment that somebody within 15 meters was wearing; with every level
 blocked it was 34 of 3,323.
 Videos: 540 videos with people decoded frame by frame; 565 short shots judged by eye;
-345 videos with 1,829 frame-exact spans. Cutscenes: 75 scene spans, 6 of them with no sound to start on.
+363 videos with 2,376 frame-exact spans. Cutscenes: 75 scene spans, 6 of them with no sound to start on.
 Words in videos: 73 videos, 13,621 word places, each covered only while it is on screen; the video's own
 buffers are given back clean, so nothing smears (compared byte by byte: no difference).
-Pictures in the world, on phones, computers and cards: 5,366 tagged. All 95,705 pictures of the game were
+Pictures in the world, on phones, computers and cards: 6,290 tagged. All 95,705 pictures of the game were
 read for words; a detector for bare skin went over many of them too, and the 11,600 that look most like posters,
 signs or paint jobs were looked at by eye. A few may still slip through.
+Same art, same tags: every tagged picture was looked at again by one written rule, and copies of the same
+art are compared in the tests.
 Loading screens: 39 layers.
 Speech: 656,890 clips transcribed; 237,679 flagged words force-aligned; 232,350 mute triggers.
 Re-transcribing 600 muted clips: words next to a muted word kept 97.4% -> 94.8% (Whisper's own
 noise is 2.6% of that); flagged words heard in 53 clips, most of them guessed by Whisper from context.
-Final build in the running game (LARP More Better), women: crop tops, bra, above the knee, underwear and
+What 2.0.1 changes: the tables of tagged pictures and videos, and how an old version is found and named. The
+clothing, speech and text code is that of 2.0.0. Tried in the running game under LARP More Better: seven busy places by day and night, five videos, the menu, and a start beside a renamed old version. The table of videos was completed after that round; the code is the same.
+2.0.0 in the running game (LARP More Better), women: crop tops, bra, above the knee, underwear and
 nudity blocked. A tour of forty stops, about 240 people around at each, by day and night: 17,902 outfits
 checked, 5,243 changed, none left showing something blocked, none that lost a given piece, no crash.
 A typical frame took about 17 ms and the slowest of the 40 samples 67 ms, not counting the game's loading.
 Also seen working in it: phone, posters, words in videos, loading screens, the menu, an empty settings file.
-Not played with the final build: story cutscenes from start to end, and VODKA (earlier 2.0.0 builds ran on
+Not played with that build: story cutscenes from start to end, and VODKA (earlier 2.0.0 builds ran on
 it). Other runners are untested.

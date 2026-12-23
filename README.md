@@ -50,8 +50,9 @@ One DLL, no game files changed, no internet needed.
 3. Copy `content-filter.dll` into it.
 4. Start the game and press **F1**.
 
-Updating from 1.x: delete the old file, `protagonist-swap.dll`, from the mods folder. The mod stays off
-while it is there. Your settings are taken over.
+Updating from 1.x: close the game, then delete the old file, `protagonist-swap.dll`, from every folder your
+runner loads mods from (in Americas Launcher also the extra ones under **Mods → Folders**). The mod stays off
+while it is running, and its menu says which folder it is in. Your settings are taken over.
 
 To uninstall, delete `content-filter.dll`.
 

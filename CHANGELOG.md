@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.0.1
+
+**Pictures**
+- The same picture now has the same tags everywhere. The game keeps many posters and ads in several files:
+  a large one, small ones for far away, sheets with other posters. They were tagged file by file, so a poster
+  could be hidden from close up and show from far away, or be hidden by one switch here and another there.
+  Every tagged picture was looked at again by one written rule, and the copies are compared by the build's tests.
+- About 900 more pictures are covered (about 6,290 now).
+- Pictures that were hidden for nothing show again (football cards whose "SHT" was read as a swear word, for
+  example), and swear words that were missed in posters are found.
+- Ads for strip clubs, suggestive slogans and poses are under Sexual hints everywhere. Sexual content is
+  only for pictures that show an act.
+
+**Videos**
+- Sexual hints now works in videos and on TVs too, not only in pictures.
+- Video shots nobody had looked at yet were checked, and the seconds that are covered are more exact.
+
+**Updating**
+- "An older version is in the mods folder" although you deleted it? The menu now names the exact file to delete
+  and its folder. Runners can load mods from more than one folder, and a second download has another name
+  (`protagonist-swap (1).dll`), which is now recognised too.
+
 ## 2.0.0
 
 NPC Clothing Filter is renamed Content Filter. A rebuild of the clothing filter, plus filters for

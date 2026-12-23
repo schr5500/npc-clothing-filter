@@ -232,3 +232,22 @@ fn media_time() {
     }
     println!("hide decision: {:.4} us ({h})", t.elapsed().as_secs_f64() * 1e6 / (all.len() * 6600) as f64);
 }
+
+/// The same art in several files (near and far copies, colour variants, posters again on a sheet)
+/// is hidden together or not at all. Each line of the fixture is one piece of art: one chunk key
+/// per file it is in.
+#[test]
+fn the_same_art_has_the_same_tags_in_every_file() {
+    let groups = include_str!("../fixtures/same_art.txt");
+    let mut files = 0;
+    for line in groups.lines() {
+        let infos: BTreeSet<Option<u32>> = line
+            .split(' ')
+            .map(|k| crate::pictures::find(u64::from_str_radix(k, 16).unwrap()).map(|i| i & 0xff_ffff))
+            .collect();
+        assert_eq!(infos.len(), 1, "{line}: {infos:x?}");
+        assert!(infos.iter().all(Option::is_some), "{line}");
+        files += line.split(' ').count();
+    }
+    assert!(files > 1000, "{files}");
+}

@@ -38,8 +38,18 @@ pub(crate) const NO_TABLE: &str = "its data is missing";
 pub(crate) const OTHER_WAY: &str = "this runner loads pictures another way";
 pub(crate) const MAY_SMEAR: &str = "the picture around a cover may smear";
 pub(crate) const NO_FILE: &str = "the game's data.rpf was not found";
-pub(crate) const OLD_VERSION: &str = "an older version is in the mods folder too: delete protagonist-swap.dll";
 pub(crate) const ODD_CODE: &str = "the game's code is not the one this version knows";
+
+/// Why nothing starts beside the old version, with the folder it runs from (said once per game).
+pub(crate) fn old_version(file: &std::path::Path, there: bool) -> &'static str {
+    let folder = file.parent().unwrap_or(file).display();
+    let name = file.file_name().unwrap_or_default().to_string_lossy();
+    Box::leak(if there {
+        format!("an older version is running too. Close the game, delete {name} from {folder} and start the game again")
+    } else {
+        "an older version was still there when the game started. Close the game and start it again".to_owned()
+    }.into_boxed_str())
+}
 
 /// A part's state and what the log says about it.
 pub(crate) type Started = (State, String);
@@ -159,7 +169,37 @@ mod tests {
         assert!(text.ends_with("Subtitles and text: partly, another mod uses its place in the game"));
         now[Loading as usize] = Starting;
         assert_eq!(shorten(&now), "Starting");
-        assert_eq!(describe(&[Off(OLD_VERSION); 6]), format!("Every part is off: {OLD_VERSION}."));
+        let there = old_version(std::path::Path::new("D:/extra mods/protagonist-swap.dll"), true);
+        assert!(there.contains("from D:/extra mods and start the game again"));
+        assert_eq!(describe(&[Off(there); 6]), format!("Every part is off: {there}."));
+        assert!(!old_version(std::path::Path::new("D:/mods/protagonist-swap.dll"), false).contains("delete"));
+    }
+
+    /// The old mod is found by what runs, under any name a second download gives it.
+    #[test]
+    fn an_old_version_is_found_under_any_name() {
+        use windows_sys::Win32::{Foundation::FreeLibrary, System::LibraryLoader::LoadLibraryW};
+        assert_eq!(crate::old_version(), None);
+        let dir = std::env::temp_dir().join(format!("content-filter-renamed-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        // Any small library stands for the old mod: only the file's name counts.
+        let system = std::path::PathBuf::from(std::env::var("SystemRoot").unwrap()).join("System32/version.dll");
+        for name in ["protagonist-swap.dll", "Protagonist-Swap (1).dll", "protagonist_swap.asi"] {
+            let file = dir.join(name);
+            std::fs::copy(&system, &file).unwrap();
+            let wide: Vec<u16> = file.to_string_lossy().encode_utf16().chain([0]).collect();
+            // SAFETY: a zero-terminated path of a library that does nothing when loaded.
+            let module = unsafe { LoadLibraryW(wide.as_ptr()) };
+            assert!(!module.is_null(), "{name}");
+            let found = crate::old_version().expect(name);
+            assert_eq!(found.file_name().unwrap().to_string_lossy(), name);
+            let said = old_version(&found, found.exists());
+            assert!(said.contains(&format!("delete {name} from ")), "{said}");
+            // SAFETY: loaded just above.
+            unsafe { FreeLibrary(module) };
+            assert_eq!(crate::old_version(), None);
+        }
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

@@ -1,4 +1,4 @@
-Content Filter 2.0.0 (formerly NPC Clothing Filter)
+Content Filter 2.0.1 (formerly NPC Clothing Filter)
 Based on Protagonist Swap Mod alpha 2.2. GPL-3.0-or-later.
 
 Build (Rust, 64-bit Windows):

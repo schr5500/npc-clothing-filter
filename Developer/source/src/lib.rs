@@ -33,7 +33,7 @@ use std::sync::OnceLock;
 use std::time::Duration;
 
 use windows_sys::core::BOOL;
-use windows_sys::Win32::Foundation::{HMODULE, SYSTEMTIME, TRUE};
+use windows_sys::Win32::Foundation::{CloseHandle, HMODULE, INVALID_HANDLE_VALUE, SYSTEMTIME, TRUE};
 use windows_sys::Win32::System::Diagnostics::Debug::ReadProcessMemory;
 use windows_sys::Win32::System::LibraryLoader::{
     DisableThreadLibraryCalls, GetModuleFileNameW,
@@ -46,7 +46,7 @@ use windows_sys::Win32::System::SystemInformation::GetLocalTime;
 use windows_sys::Win32::System::SystemServices::DLL_PROCESS_ATTACH;
 use windows_sys::Win32::System::Threading::{CreateThread, GetCurrentProcess, GetCurrentProcessId};
 
-const VERSION: &str = "2.0.0";
+const VERSION: &str = "2.0.1";
 
 /// The game this is for: game_scarlett_master.exe of the Xbox version 1.0.2.1, by its PE header.
 const GAME_MACHINE: u16 = 0x8664;
@@ -131,11 +131,39 @@ pub(crate) fn log(line: &str) {
     }
 }
 
-/// Up to 1.7 the mod was named protagonist-swap.dll. The two must not both change the game.
-fn old_version_loaded() -> bool {
-    let name: Vec<u16> = "protagonist-swap.dll\0".encode_utf16().collect();
-    // SAFETY: a zero-terminated name; the handle is only compared with null.
-    unsafe { !windows_sys::Win32::System::LibraryLoader::GetModuleHandleW(name.as_ptr()).is_null() }
+/// Up to 1.7 the mod was named protagonist-swap.dll. The two must not both change the game: where
+/// the old one runs from, when it does. That need not be this mod's folder: runners also load
+/// mods from a second one, and a file deleted while the game runs goes on running. A second
+/// download has another name ("protagonist-swap (1).dll"), so every loaded file is looked at.
+fn old_version() -> Option<PathBuf> {
+    use windows_sys::Win32::System::Diagnostics::ToolHelp::*;
+    // SAFETY: a list of this process's modules, closed again; the entry is sized as asked for.
+    unsafe {
+        // Windows refuses the list while files are being loaded, and says to ask again.
+        let list = (0..50).find_map(|i| {
+            std::thread::sleep(std::time::Duration::from_millis(i.min(1) * 10));
+            Some(CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, 0)).filter(|&l| l != INVALID_HANDLE_VALUE)
+        })?;
+        let mut entry: MODULEENTRY32W = std::mem::zeroed();
+        entry.dwSize = std::mem::size_of::<MODULEENTRY32W>() as u32;
+        let mut more = Module32FirstW(list, &mut entry);
+        let mut found = None;
+        while more != 0 && found.is_none() {
+            let path = module_path(entry.hModule);
+            found = is_old_version(&path).then_some(path);
+            more = Module32NextW(list, &mut entry);
+        }
+        CloseHandle(list);
+        found
+    }
+}
+
+/// Whether a loaded file is the mod under its old name, or a copy of it.
+fn is_old_version(path: &std::path::Path) -> bool {
+    path.file_name().is_some_and(|n| {
+        let n = n.to_string_lossy().to_lowercase().replace('_', "-");
+        n.starts_with("protagonist-swap") && (n.ends_with(".dll") || n.ends_with(".asi"))
+    })
 }
 
 unsafe extern "system" fn worker(_: *mut c_void) -> u32 {
@@ -187,10 +215,11 @@ unsafe extern "system" fn worker(_: *mut c_void) -> u32 {
     let mut placed = false;
     let mut clothing = false;
     let mut astray = 0;
-    let old = old_version_loaded();
-    if old {
-        parts::none(parts::OLD_VERSION);
+    let old = old_version();
+    if let Some(path) = &old {
+        parts::none(parts::old_version(path, path.exists()));
     }
+    let old = old.is_some();
     for _ in 0..if old { 0 } else { 1200 } {
         let code = if runs(game) { wears::code(game) } else { wears::Code::Other };
         steady = match code {

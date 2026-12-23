@@ -387,7 +387,8 @@ mod tests {
             (383_833_600, 95_787, 0x101_0200), // short sleeves behind, sleeveless woman
             (477_995_008, 86_440, 0x101_0000), // short sleeves
         ] {
-            assert_eq!(find(key(offset, stored)), Some(info), "{offset}");
+            let now = find(key(offset, stored)).unwrap();
+            assert_eq!((now & info & 0xff_ffff, now >> 24), (info & 0xff_ffff, info >> 24), "{offset}: {now:x}");
         }
     }
 
