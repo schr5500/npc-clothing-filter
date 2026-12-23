@@ -1,10 +1,14 @@
 # Content Filter
 
-*Formerly NPC Clothing Filter.*
-
 Choose what you see and hear in the game: clothing for every character, videos and pictures,
 intimate scenes, and language in speech and text. Separate settings for women and men.
 One DLL, no game files changed, no internet needed.
+
+*Formerly NPC Clothing Filter.* What changed since the first version (1.3.0): [CHANGELOG.md](https://github.com/schr5500/npc-clothing-filter/blob/main/CHANGELOG.md)
+
+- Repository: https://github.com/schr5500/npc-clothing-filter
+- Download: https://github.com/schr5500/npc-clothing-filter/releases/latest
+- Also listed on Portwatch: https://portwatch-vi.xyz/mods/
 
 ## Features
 
@@ -41,7 +45,7 @@ One DLL, no game files changed, no internet needed.
 
 ## Install
 
-1. Download the ZIP from [Releases](../../releases/latest) and extract it.
+1. Download the ZIP from [Releases](https://github.com/schr5500/npc-clothing-filter/releases/latest) and extract it.
 2. Open your runner's `mods` folder (in Americas Launcher: select the runner, then **Open mods folder**).
 3. Copy `content-filter.dll` into it.
 4. Start the game and press **F1**.
